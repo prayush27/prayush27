@@ -9,6 +9,29 @@
 
 I study computer science and data science at UW–Madison. I like problems with a right answer and an error bar, which is why my free time goes to probability puzzles and reading markets. The rest goes into building things people use. Here's what I've shipped.
 
+<!-- projects:start -->
+**Latest build.** Halo, started Nov 29.
+
+<a href="https://github.com/prayush27/halo">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/halo-dark-narrow.svg">
+    <source media="(max-width: 600px)" srcset="cards/halo-light-narrow.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="cards/halo-dark-wide.svg">
+    <img src="cards/halo-light-wide.svg" width="880" alt="Halo: A teleprompter that sits under your MacBook&#39;s camera and follows your voice. On-device.">
+  </picture>
+</a>
+
+<a href="https://github.com/prayush27/halo"><img src="https://raw.githubusercontent.com/prayush27/halo/main/docs/media/demo.gif" width="880" alt="Halo scrolling a script right under the MacBook camera as the speaker talks"></a>
+
+<a href="https://github.com/prayush27/clawdbar">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/clawdbar-dark-narrow.svg">
+    <source media="(max-width: 600px)" srcset="cards/clawdbar-light-narrow.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="cards/clawdbar-dark-wide.svg">
+    <img src="cards/clawdbar-light-wide.svg" width="880" alt="clawdbar: Claude Code, live on your Touch Bar: narrates what it&#39;s doing and approves commands with Touch ID.">
+  </picture>
+</a>
+
 <a href="https://github.com/prayush27/margin">
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/margin-dark-narrow.svg">
@@ -18,33 +41,6 @@ I study computer science and data science at UW–Madison. I like problems with 
   </picture>
 </a>
 
-<img src="https://raw.githubusercontent.com/prayush27/margin/main/.github/media/demo.gif" width="880" alt="Selecting a term in lecture notes, choosing a definition, and hovering it later">
-
-
-<a href="https://github.com/prayush27/halo">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/halo-dark-narrow.svg">
-    <source media="(max-width: 600px)" srcset="cards/halo-light-narrow.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="cards/halo-dark-wide.svg">
-    <img src="cards/halo-light-wide.svg" width="880" alt="Halo: A teleprompter that sits under your MacBook's camera and follows your voice. On-device.">
-  </picture>
-</a>
-
-<img src="https://raw.githubusercontent.com/prayush27/halo/main/docs/media/demo.gif" width="880" alt="Halo scrolling a script right under the MacBook camera as the speaker talks">
-
-
-<a href="https://github.com/prayush27/clawdbar">
-  <picture>
-    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/clawdbar-dark-narrow.svg">
-    <source media="(max-width: 600px)" srcset="cards/clawdbar-light-narrow.svg">
-    <source media="(prefers-color-scheme: dark)" srcset="cards/clawdbar-dark-wide.svg">
-    <img src="cards/clawdbar-light-wide.svg" width="880" alt="clawdbar: Claude Code, live on your Touch Bar: narrates what it's doing and approves commands with Touch ID.">
-  </picture>
-</a>
-
-<img src="https://raw.githubusercontent.com/prayush27/clawdbar/main/docs/demo.gif" width="880" alt="clawdbar's pixel character narrating Claude Code's work on the Touch Bar">
-
-
 <a href="https://github.com/prayush27/madplan">
   <picture>
     <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/madplan-dark-narrow.svg">
@@ -53,9 +49,7 @@ I study computer science and data science at UW–Madison. I like problems with 
     <img src="cards/madplan-light-wide.svg" width="880" alt="MadPlan: Upload your DARS and get UW–Madison classes that count toward it, in a weekly schedule.">
   </picture>
 </a>
-
-<img src="https://raw.githubusercontent.com/prayush27/madplan/main/docs/demo.gif" width="880" alt="MadPlan reading a DARS report and building a weekly schedule">
-
+<!-- projects:end -->
 
 <br>
 

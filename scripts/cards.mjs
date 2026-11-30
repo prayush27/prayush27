@@ -34,7 +34,8 @@ async function facts(p) {
   const conclusion = runs?.workflow_runs?.[0]?.conclusion;
   const label = p.check ?? "tests";
   const build = conclusion === "success" ? `${label} passing` : conclusion ? `${label} failing` : null;
-  return { dates: dates.sort((a, b) => a - b), version: release?.tag_name ?? null, build };
+  const repo = await gh(`/repos/${OWNER}/${p.repo}`);
+  return { dates: dates.sort((a, b) => a - b), version: release?.tag_name ?? null, build, created: new Date(repo?.created_at ?? 0) };
 }
 
 /** Group commits into columns: one per day for short histories, one per week for long ones. */
@@ -93,13 +94,37 @@ export function card(p, f, theme, layout) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Helvetica Neue',Arial,sans-serif"><title>${esc(p.name)}: ${esc(p.line)}</title>${s}</svg>`;
 }
 
+const cardTag = (p) => `<a href="https://github.com/${OWNER}/${p.repo}">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/${p.repo}-dark-narrow.svg">
+    <source media="(max-width: 600px)" srcset="cards/${p.repo}-light-narrow.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="cards/${p.repo}-dark-wide.svg">
+    <img src="cards/${p.repo}-light-wide.svg" width="880" alt="${esc(p.name)}: ${esc(p.line)}">
+  </picture>
+</a>`;
+
+/** The newest project gets the demo GIF; the rest follow as cards, newest first. */
+export function projectsSection(list) {
+  const [top, ...rest] = list;
+  const out = [`**Latest build.** ${esc(top.name)}, started ${md(top.created)}.`, "", cardTag(top)];
+  if (top.gif) out.push("", `<a href="https://github.com/${OWNER}/${top.repo}"><img src="${top.gif}" width="880" alt="${esc(top.gifAlt ?? top.name)}"></a>`);
+  for (const p of rest) out.push("", cardTag(p));
+  return out.join("\n");
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const projects = JSON.parse(await readFile(new URL("./projects.json", import.meta.url)));
   await mkdir("cards", { recursive: true });
   for (const p of projects) {
     const f = await facts(p);
+    p.created = f.created;
     for (const theme of ["light", "dark"])
       for (const layout of ["wide", "narrow"]) await writeFile(`cards/${p.repo}-${theme}-${layout}.svg`, card(p, f, theme, layout));
     console.log(`${p.repo}: ${f.dates.length} commits, ${f.version ?? "no release"}, ${f.build ?? "no CI"}`);
   }
+  projects.sort((a, b) => b.created - a.created);
+  const readme = await readFile("README.md", "utf8");
+  const re = /(<!-- projects:start -->)[\s\S]*?(<!-- projects:end -->)/;
+  if (!re.test(readme)) throw new Error("README is missing the projects markers");
+  await writeFile("README.md", readme.replace(re, (_, a, b) => `${a}\n${projectsSection(projects)}\n${b}`));
 }
