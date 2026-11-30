@@ -7,7 +7,7 @@
   </picture>
 </a>
 
-I study computer science at UW–Madison (class of ’29). I mostly write Python and Java, and I like building tools that save people time. Here's what I've shipped.
+I study computer science and data science at UW–Madison. I like problems with a right answer and an error bar, which is why my free time goes to probability puzzles and reading markets. The rest goes into building things people use. Here's what I've shipped.
 
 <a href="https://github.com/prayush27/margin">
   <picture>
