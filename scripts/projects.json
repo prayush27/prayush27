@@ -1,0 +1,6 @@
+[
+  { "repo": "margin", "name": "Margin", "line": "Every term, in the margin. A Chrome extension that builds your course glossary while you study.", "kind": ["JavaScript", "Chrome extension"], "workflow": "ci.yml", "link": "margin.prayushdesai.com" },
+  { "repo": "halo", "name": "Halo", "line": "A teleprompter that sits under your MacBook's camera and follows your voice. On-device.", "kind": ["Swift", "macOS"], "workflow": "ci.yml", "link": "github.com/prayush27/halo" },
+  { "repo": "clawdbar", "name": "clawdbar", "line": "Claude Code, live on your Touch Bar: narrates what it's doing and approves commands with Touch ID.", "kind": ["Swift", "macOS"], "workflow": "build.yml", "check": "build", "link": "github.com/prayush27/clawdbar" },
+  { "repo": "madplan", "name": "MadPlan", "line": "Upload your DARS and get UW–Madison classes that count toward it, in a weekly schedule.", "kind": ["Python", "Flask"], "workflow": "tests.yml", "link": "github.com/prayush27/madplan" }
+]

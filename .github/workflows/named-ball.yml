@@ -1,0 +1,31 @@
+name: Named ball
+on:
+  issues:
+    types: [opened]
+permissions:
+  issues: write
+concurrency: named-ball
+jobs:
+  drop:
+    if: startsWith(github.event.issue.title, 'drop a ball')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Drop the ball and reply
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NAMED_KEY: ${{ secrets.NAMED_KEY }}
+          USER_LOGIN: ${{ github.event.issue.user.login }}
+          ISSUE: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          res=$(curl -sf -X POST https://board.prayushdesai.com/named \
+            -H "authorization: Bearer $NAMED_KEY" -H "content-type: application/json" \
+            -d "{\"user\":\"$USER_LOGIN\"}") || { gh issue comment "$ISSUE" -R "$REPO" -b "Something went wrong dropping your ball. I'll take a look."; exit 1; }
+          bin=$(echo "$res" | jq -r .bin); already=$(echo "$res" | jq -r .already); total=$(echo "$res" | jq -r .total)
+          if [ "$already" = "true" ]; then
+            msg="You already have a ball on the board, @$USER_LOGIN. It's in bin $bin, ringed in red."
+          else
+            msg="Your ball fell through 12 rows of pegs and landed in bin $bin, @$USER_LOGIN. It's ringed in red on the board now, one of $total. Thanks for stopping by."
+          fi
+          gh issue comment "$ISSUE" -R "$REPO" -b "$msg"
+          gh issue close "$ISSUE" -R "$REPO"
