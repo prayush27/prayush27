@@ -106,7 +106,7 @@ const cardTag = (p) => `<a href="https://github.com/${OWNER}/${p.repo}">
 /** The newest project gets the demo GIF; the rest follow as cards, newest first. */
 export function projectsSection(list) {
   const [top, ...rest] = list;
-  const out = [`**Latest build.** ${esc(top.name)}, started ${md(top.created)}.`, "", cardTag(top)];
+  const out = [`**Latest build.** ${esc(top.name)}, started ${md(top.started)}.`, "", cardTag(top)];
   if (top.gif) out.push("", `<a href="https://github.com/${OWNER}/${top.repo}"><img src="${top.gif}" width="880" alt="${esc(top.gifAlt ?? top.name)}"></a>`);
   for (const p of rest) out.push("", cardTag(p));
   return out.join("\n");
@@ -118,6 +118,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   for (const p of projects) {
     const f = await facts(p);
     p.created = f.created;
+    p.started = f.dates[0] ?? f.created; // a repo can be created long after the work began
     for (const theme of ["light", "dark"])
       for (const layout of ["wide", "narrow"]) await writeFile(`cards/${p.repo}-${theme}-${layout}.svg`, card(p, f, theme, layout));
     console.log(`${p.repo}: ${f.dates.length} commits, ${f.version ?? "no release"}, ${f.build ?? "no CI"}`);

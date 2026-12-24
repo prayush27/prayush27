@@ -10,7 +10,18 @@
 I study computer science and data science at UW–Madison. I like problems with a right answer and an error bar, which is why my free time goes to probability puzzles and reading markets. The rest goes into building things people use. Here's what I've shipped.
 
 <!-- projects:start -->
-**Latest build.** Halo, started Nov 29.
+**Latest build.** Twinjet, started Dec 10.
+
+<a href="https://github.com/prayush27/twinjet">
+  <picture>
+    <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="cards/twinjet-dark-narrow.svg">
+    <source media="(max-width: 600px)" srcset="cards/twinjet-light-narrow.svg">
+    <source media="(prefers-color-scheme: dark)" srcset="cards/twinjet-dark-wide.svg">
+    <img src="cards/twinjet-light-wide.svg" width="880" alt="Twinjet: Claude Code hits its limit, Codex keeps going in the same tab, then you&#39;re back in the same Claude chat.">
+  </picture>
+</a>
+
+<a href="https://github.com/prayush27/twinjet"><img src="https://raw.githubusercontent.com/prayush27/twinjet/main/docs/hero.svg" width="880" alt="A twin-engine jet at sunset. The Claude Code engine reaches its limit and stops, the Codex engine takes over through the night, and at sunrise the Claude Code engine starts again."></a>
 
 <a href="https://github.com/prayush27/halo">
   <picture>
@@ -20,8 +31,6 @@ I study computer science and data science at UW–Madison. I like problems with 
     <img src="cards/halo-light-wide.svg" width="880" alt="Halo: A teleprompter that sits under your MacBook&#39;s camera and follows your voice. On-device.">
   </picture>
 </a>
-
-<a href="https://github.com/prayush27/halo"><img src="https://raw.githubusercontent.com/prayush27/halo/main/docs/media/demo.gif" width="880" alt="Halo scrolling a script right under the MacBook camera as the speaker talks"></a>
 
 <a href="https://github.com/prayush27/clawdbar">
   <picture>
